@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>百マス計算マスター | 脳トレ・計算スピードアップ</title>
+  <meta name="description" content="足し算、引き算、掛け算、割り算の百マス計算を美しくモダンなUIで。タイマー計測やスコア履歴、ダークモードにも対応し、脳の活性化や日々の学習をサポートします。">
+  
+  <!-- PWA & Mobile Web App Capable -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <!-- SEO Meta Tags -->
+  <meta property="og:title" content="百マス計算マスター">
+  <meta property="og:description" content="足し算、引き算、掛け算、割り算の百マス計算を美しくモダンなUIで。脳トレやスピード計算に最適。">
+  <meta property="og:type" content="website">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon">100</div>
+      <h1 id="main-title">百マス計算マスター</h1>
+    </div>
+    
+    <div style="display: flex; gap: 0.75rem; align-items: center;">
+      <button id="install-btn" class="btn-game-ctrl hidden" style="padding: 0.5rem 1rem; font-size: 0.85rem; border-radius: 10px; border-color: var(--accent-color); color: var(--accent-color);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 0.25rem; vertical-align: middle;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        アプリをインストール
+      </button>
+      
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="テーマ切り替え" title="テーマ切り替え">
+      <!-- Moon Icon (for dark theme) -->
+      <svg class="moon-icon" viewBox="0 0 24 24">
+        <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4 5.4 5.4 0 0 1 2.2-4.4C12.91 3.04 12.46 3 12 3zm0-2c6.075 0 11 4.925 11 11s-4.925 11-11 11S1 18.075 1 12 5.925 1 12 1z"/>
+      </svg>
+      <!-- Sun Icon (for light theme) -->
+      <svg class="sun-icon" viewBox="0 0 24 24">
+        <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0-3a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zm0 17a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0v-2a1 1 0 0 1 1-1zm10-7a1 1 0 0 1-1 1h-2a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H2a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1zm12.071-7.071a1 1 0 0 1 0 1.414l-1.414 1.414a1 1 0 1 1-1.414-1.414l1.414-1.414a1 1 0 0 1 1.414 0zm-9.9 9.9a1 1 0 0 1 0 1.414l-1.414 1.414a1 1 0 1 1-1.414-1.414l1.414-1.414a1 1 0 0 1 1.414 0zm9.9 0a1 1 0 0 1 1.414 0l1.414 1.414a1 1 0 0 1-1.414 1.414l-1.414-1.414a1 1 0 0 1 0-1.414zm-9.9-9.9a1 1 0 0 1 1.414 0l1.414 1.414a1 1 0 1 1-1.414 1.414L5.657 6.343a1 1 0 0 1 0-1.414z"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    
+    <!-- SECTION 1: Setup Panel -->
+    <section id="setup-panel" class="glass-panel animate-fade-in" aria-labelledby="setup-heading">
+      <h2 id="setup-heading" class="hidden">ゲーム設定</h2>
+      <div class="setup-grid">
+        
+        <!-- Operator Card -->
+        <div class="setup-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            計算方法の選択
+          </h3>
+          <div class="btn-group" role="group" aria-label="計算方法">
+            <button type="button" class="selector-btn active" data-operator="addition" id="btn-op-add" aria-pressed="true">＋</button>
+            <button type="button" class="selector-btn" data-operator="subtraction" id="btn-op-sub" aria-pressed="false">ー</button>
+            <button type="button" class="selector-btn" data-operator="multiplication" id="btn-op-mul" aria-pressed="false">×</button>
+            <button type="button" class="selector-btn" data-operator="division" id="btn-op-div" aria-pressed="false">÷</button>
+          </div>
+        </div>
+
+        <!-- Difficulty Card -->
+        <div class="setup-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 20V4"/></svg>
+            難易度の選択
+          </h3>
+          <div class="difficulty-group" role="group" aria-label="難易度">
+            <button type="button" class="selector-btn active" data-diff="easy" id="btn-diff-easy" aria-pressed="true">初級</button>
+            <button type="button" class="selector-btn" data-diff="medium" id="btn-diff-medium" aria-pressed="false">中級</button>
+            <button type="button" class="selector-btn" data-diff="custom" id="btn-diff-custom" aria-pressed="false">カスタム</button>
+          </div>
+          
+          <!-- Custom Range Input Area -->
+          <div id="custom-range-settings" class="custom-settings">
+            <div class="input-container">
+              <label for="custom-min">最小値 (0〜99)</label>
+              <input type="number" id="custom-min" class="input-field" value="1" min="0" max="99">
+            </div>
+            <div class="input-container">
+              <label for="custom-max">最大値 (1〜99)</label>
+              <input type="number" id="custom-max" class="input-field" value="9" min="1" max="99">
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto Move Direction Settings -->
+        <div class="setup-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            入力補助設定
+          </h3>
+          <div class="input-container">
+            <label for="auto-move-dir">Enterキー入力時の移動方向</label>
+            <select id="auto-move-dir" class="input-field" style="margin-top: 0.35rem;">
+              <option value="right">右に移動 (横方向)</option>
+              <option value="down">下に移動 (縦方向)</option>
+              <option value="none">移動しない</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      
+      <button id="start-btn" class="btn-start-game">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 3l14 9-14 9V3z"/></svg>
+        百マス計算を始める
+      </button>
+    </section>
+
+    <!-- SECTION 2: Game Board (Hidden by default) -->
+    <section id="game-panel" class="glass-panel game-container hidden" aria-labelledby="game-heading">
+      <h2 id="game-heading" class="hidden">計算グリッド</h2>
+      
+      <!-- Top Action / Status Bar -->
+      <div class="status-bar">
+        <div class="timer-box" aria-live="off">
+          <span class="timer-label">経過時間</span>
+          <span id="timer-display">00:00.00</span>
+        </div>
+        
+        <div class="game-controls">
+          <button id="pause-btn" class="btn-game-ctrl" aria-label="一時停止">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            一時停止
+          </button>
+          <button id="abort-btn" class="btn-game-ctrl" aria-label="中断する">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            中断する
+          </button>
+          <button id="submit-btn" class="btn-game-ctrl btn-submit-game" aria-label="答え合わせをする" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            答え合わせ
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Wrapper -->
+      <div class="grid-outer-wrapper">
+        <!-- Paused Overlay -->
+        <div id="pause-overlay" class="grid-overlay">
+          <div class="overlay-content">
+            <h2>一時停止中</h2>
+            <button id="resume-btn" class="btn-start-game">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 3l14 9-14 9V3z"/></svg>
+              計算を再開する
+            </button>
+          </div>
+        </div>
+        
+        <!-- Actual 11x11 Grid -->
+        <div id="math-grid" class="calculation-grid" role="grid" aria-label="100マス計算表">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Results Panel (Hidden by default) -->
+    <section id="results-panel" class="glass-panel hidden animate-fade-in" aria-labelledby="results-heading">
+      <h2 id="results-heading" style="font-size: 1.8rem; margin-bottom: 1.5rem; text-align: center;">🎉 計算結果</h2>
+      
+      <div class="results-grid">
+        <div class="result-card">
+          <div id="result-time" class="value">00:00.00</div>
+          <div class="label">クリアタイム</div>
+        </div>
+        <div class="result-card">
+          <div id="result-score" class="value success">100%</div>
+          <div class="label">正解率 (正解数 / 100)</div>
+        </div>
+        <div class="result-card">
+          <div id="result-avg-speed" class="value">0.72秒</div>
+          <div class="label">1問あたりの平均速度</div>
+        </div>
+      </div>
+      
+      <div class="results-actions">
+        <button id="retry-btn" class="btn-start-game" style="margin: 0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+          もう一度挑戦する
+        </button>
+        <button id="back-to-setup-btn" class="btn-game-ctrl" style="padding: 1rem 2rem; border-radius: 16px;">
+          設定に戻る
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Performance History -->
+    <section id="history-section" class="glass-panel history-section" aria-labelledby="history-heading">
+      <h2 id="history-heading" style="font-size: 1.3rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; justify-content: space-between;">
+        <span style="display: flex; align-items: center; gap: 0.5rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          過去の成績履歴
+        </span>
+        <button id="clear-history-btn" class="btn-game-ctrl" style="padding: 0.35rem 0.75rem; font-size: 0.85rem; border-radius: 8px;">
+          履歴を消去
+        </button>
+      </h2>
+      
+      <div class="setup-grid">
+        <div class="chart-container">
+          <canvas id="history-chart" aria-label="成績の推移グラフ" role="img"></canvas>
+        </div>
+        <div class="history-list" id="history-list" aria-label="履歴一覧">
+          <!-- Dynamically populated by app.js -->
+          <div style="text-align: center; color: var(--text-muted); padding: 2rem;">履歴がまだありません。計算を完了させましょう！</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 百マス計算マスター. All Rights Reserved. 脳トレに最適な無料Webアプリ。</p>
+  </footer>
+
+  <!-- App logic -->
+  <script src="app.js"></script>
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('Service Worker registered', reg))
+          .catch(err => console.error('Service Worker registration failed', err));
+      });
+    }
+  </script>
+</body>
+</html>
